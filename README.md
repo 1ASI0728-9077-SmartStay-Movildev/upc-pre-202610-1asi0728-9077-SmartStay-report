@@ -85,6 +85,7 @@ Proyecto
 | 2.5 | 11/11/2026 | Howard Robles, Guillermo Arturo | Creación del  Execution Evidence for Sprint Review.|
 | 2.6 | 11/11/2026 | Howard Robles, Guillermo Arturo | Creación del  Team report evidence.|
 | 2.7 | 11/11/2026 | Howard Robles, Guillermo Arturo | Creación del  Student Outcome av2.|
+| 3.1 | 25/11/2026 | Arévalo Meza, John Telesforo  | Actualzacion del Product Implementation, Validation & Deployment.|
 
 ---
 
