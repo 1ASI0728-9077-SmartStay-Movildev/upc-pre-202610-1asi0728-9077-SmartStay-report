@@ -5,6 +5,8 @@
 ## 7.1. Software Configuration Management.
 
 La gestión de configuración de Smart Stay define cómo se prepara el entorno de desarrollo, cómo se versiona el código, qué convenciones se siguen y cómo se construye, empaqueta y ejecuta la solución. El backend está compuesto por **siete microservicios en ASP.NET Core (.NET 9)**: IAM, Accommodations, Bookings, Payments, Profiles, Analytics y Concierge. Se ejecutan como contenedores Docker detrás de un gateway **Nginx**, con mensajería en **ActiveMQ** y persistencia en **MySQL**. Los clientes implementados son una **aplicación web en Vue 3** y una **aplicación móvil del huésped en React Native (Expo)**; ambas consumen únicamente el gateway. Estos clientes incluyen el visor de habitaciones en 3D y el recorrido 360°.
+La gestión de configuración de Smart Stay define cómo se prepara el entorno de desarrollo, cómo se versiona el código, qué convenciones se siguen y cómo se construye, empaqueta y ejecuta la solución. El backend está compuesto por **siete microservicios en ASP.NET Core (.NET 9)**: IAM, Accommodations, Bookings, Payments, Profiles, Analytics y Concierge. Se ejecutan como contenedores Docker detrás de un gateway **Nginx**, con mensajería en **ActiveMQ** y persistencia en **MySQL**. La solución incluye un cliente web en Vue y contempla aplicaciones móviles para el staff (Android nativo) y el huésped (Flutter). El código web y backend se revisó en los ZIP entregados. Los componentes móviles se describen según la documentación del equipo.
+La gestión de configuración de Smart Stay define cómo se prepara el entorno de desarrollo, cómo se versiona el código, qué convenciones se siguen y cómo se construye, empaqueta y ejecuta la solución. El backend está compuesto por **siete microservicios en ASP.NET Core (.NET 9)**: IAM, Accommodations, Bookings, Payments, Profiles, Analytics y Concierge. Se ejecutan como contenedores Docker detrás de un gateway **Nginx**, con mensajería en **ActiveMQ** y persistencia en **MySQL**. Los clientes son una aplicación Android nativa (Kotlin) para el staff operativo y una aplicación Flutter para el huésped.
 
 ### 7.1.1. Software Development Environment Configuration.
 
@@ -41,6 +43,8 @@ Flujo de trabajo del Sprint:
 Métricas de seguimiento: burndown chart manual, velocity al cerrar cada Sprint y porcentaje de tareas completadas frente a las planificadas.
 
 ![sprint_trello](assets/images/cap6/trello.jpg)
+**Evidencia por incorporar:** capturas o enlaces del tablero de los sprints 1 y 2.
+![sprint_trello](assets/trello.jpg)
 *Tablero Trello del Sprint 1 mostrando la organización de tareas*
 
 ![sprint_trello](assets/images/cap6/trello2.jpg)
@@ -66,6 +70,8 @@ El equipo utilizó **Figma** para crear *wireframes*, *mockups* y *prototipos in
 | Aplicación móvil del huésped | React Native 0.88 con Expo SDK 58, React 19 y TypeScript (modo estricto); `react-native-webview` y `@react-native-community/netinfo` | Node.js, npm, Expo CLI, Expo Go y EAS Build |
 | Visores 3D y 360° (móvil) | Three.js ejecutado dentro de una `WebView` (se carga desde el CDN jsDelivr) | `src/viewer/html.ts` |
 | Backend (microservicios) | C# y ASP.NET Core (.NET 9), Entity Framework Core 9 con Pomelo MySQL, JWT Bearer, Polly y Swagger (Swashbuckle) | JetBrains Rider |
+| Aplicación web | Vue 3, JavaScript, Vite, Vue Router, Pinia, Axios, PrimeVue, vue-i18n y Three.js | Node.js y npm |
+| Backend (microservicios) | C# y ASP.NET Core (.NET 9), Entity Framework Core, Swagger (Swashbuckle) | JetBrains Rider |
 | Base de datos | MySQL alojada en filess.io (una sola base compartida; cada servicio usa sus propias tablas e historial de migraciones) | Contenedor `migrate` |
 | Mensajería asíncrona | Apache ActiveMQ Classic 5.18 (cliente Apache.NMS.ActiveMQ) | Consola web (puerto 8161) |
 | Gateway | Nginx 1.25 (reverse proxy) | Configuración en `deploy/nginx/nginx.conf` |
@@ -82,6 +88,10 @@ Para ejecutar el backend no es necesario instalar .NET ni MySQL en el equipo, po
 La documentación se redactó en formato **Markdown (.md)** dentro de los repositorios, siguiendo GitFlow. El informe del proyecto vive en su propio repositorio (`upc-pre-202610-1asi0728-9077-SmartStay-report`). Los endpoints de los microservicios se documentan con Swagger mediante las anotaciones `[SwaggerOperation]` y `[SwaggerResponse]`. Los diagramas de arquitectura se escriben en Structurizr DSL, PlantUML y DBML. Cada cliente documenta su ejecución en el `README.md` de su repositorio.
 
 **Software Testing**
+
+El cliente web usa el runner incluido en [Node.js](https://nodejs.org/). Las pruebas de backend se ejecutan con el SDK de [.NET](https://dotnet.microsoft.com/download), y la prueba de humo se dirige al gateway de un entorno de demostración. Las comprobaciones de navegación se realizan en el navegador, registrando la vista, el rol y el resultado observado.
+
+**Software Deployment**
 
 El cliente web usa el runner incluido en Node.js (`npm test`). Las pruebas de backend se ejecutan con el SDK de .NET y la prueba de humo se dirige al gateway de un entorno de demostración. La aplicación móvil dispone de la verificación de tipos de TypeScript (`npm run typecheck`) y se valida de forma manual en el emulador o en un dispositivo. Las comprobaciones de navegación de la web se realizan en el navegador, registrando la vista, el rol y el resultado observado.
 
@@ -103,6 +113,17 @@ El proyecto está organizado en la **organización de GitHub `1ASI0728-9077-Smar
 | Backend (Web Services) | ASP.NET Core (.NET 9), microservicios | https://github.com/1ASI0728-9077-SmartStay-Movildev/backend | Docker Compose |
 | Aplicación web | Vue 3 y Vite | https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-web | Compilación estática en `dist/` |
 | Reporte | Markdown | https://github.com/1ASI0728-9077-SmartStay-Movildev/upc-pre-202610-1asi0728-9077-SmartStay-report | GitHub |
+| Aplicación móvil | Kotlin (Android nativo) | https://github.com/Movil-dev-Aplicaciones-Moviles/smartstay-application-mobile | Android Studio Emulator / APK de pruebas |
+| Aplicación web | Vue 3 y Vite | ZIP `frontend-web-main.zip`. URL del repositorio por confirmar con el equipo. | Vite local y compilación estática en `dist/` |
+| Backend (Web Services) | ASP.NET Core (.NET 9), microservicios | https://github.com/Movil-dev-Aplicaciones-Moviles/application-mobile-backend | Docker Compose |
+| Landing Page | HTML, CSS, JavaScript | https://github.com/Movil-dev-Aplicaciones-Moviles/landing-page | GitHub Actions / GitHub Pages |
+
+El informe documenta **GitFlow** como modelo de trabajo del equipo. Para la entrega se deben vincular los commits, ramas y Pull Requests del frontend desde su repositorio. Los ZIP no incluyen historial Git.
+
+**Estructura de la aplicación web**
+
+`src/` agrupa el código por dominio, entre ellos IAM, Accommodations, Bookings, Payments, Profiles, Analytics y Concierge. El código común reside en `src/shared/` y `src/router.js` centraliza rutas y control de acceso. `package.json` define los scripts y `tests/integration.test.js` reúne las pruebas disponibles. El archivo `package-lock.json` mencionado en el README no figura en el ZIP recibido. Conviene recuperarlo desde el repositorio antes de usar `npm ci`.
+| Backend (Web Services) | ASP.NET Core (.NET 9), microservicios | https://github.com/Movil-dev-Aplicaciones-Moviles/application-mobile-backend | Docker Compose |
 | Landing Page | HTML, CSS, JavaScript | https://github.com/Movil-dev-Aplicaciones-Moviles/landing-page | GitHub Actions / GitHub Pages |
 
 Todos los repositorios siguen el modelo **GitFlow**. La rama principal del repositorio móvil es `master`; en los demás es `main`.
@@ -205,10 +226,14 @@ main <---- (merge a main)
 - **Reporte:** ramas `main` y `develop`; ramas `feature/*` por capítulo o evidencia y publicaciones `release/2.1`, `release/2.2` y `release/2.3`.
 
 Para los mensajes de commit, el equipo aplica Conventional Commits con la forma `tipo(alcance): descripción`, usando los tipos `feat`, `fix`, `docs`, `refactor` y `chore`. Por ejemplo, `feat(payments): add payment processing components with api integration for booking payments.` y `fix(accommodations): corrige spawn de la escena VR`. Las versiones usan `MAJOR.MINOR.PATCH` conforme a versionado semántico y se publican como tags sin prefijo `v`.
+Para los mensajes de commit, el equipo aplica Conventional Commits con la forma `tipo(alcance): descripción`. Por ejemplo, `docs(ux): documentar flujo de reservas` para documentación y `fix(bookings): mostrar estado de la reserva` para correcciones. Estos mensajes son ejemplos de la convención. Las versiones usan `vMAJOR.MINOR.PATCH` conforme a versionado semántico.
+
+**Archivos excluidos del control de versiones**
 
 **Archivos excluidos del control de versiones**
 
 El archivo `.env` contiene la cadena de conexión a MySQL y otros secretos, por lo que está en `.gitignore` y se excluye de los contextos Docker (`.dockerignore`). En el repositorio solo existe `.env.example` como plantilla. Los secretos no se suben a Git ni se muestran en capturas del informe. En el cliente web, los archivos `.env.development` y `.env.production` contienen únicamente el origen público del gateway.
+**Integración continua con GitHub Actions**
 
 **Integración continua con GitHub Actions**
 
@@ -242,6 +267,12 @@ En un Pull Request el workflow solo comprueba que las imágenes compilen, sin pu
 **Pruebas de los clientes.** El cliente web ejecuta `npm test` (13 pruebas con el runner nativo de Node: sesión y JWT, fechas y límites de estadía, permisos, normalización de errores, cabeceras y clave de idempotencia, y ausencia de reintentos automáticos) y `npm run build`, que compila correctamente con un aviso por el tamaño del bundle principal. La aplicación móvil ejecuta `npm run typecheck` (`tsc --noEmit`).
 
 **Otras verificaciones del backend.** `tools/check-boundaries.sh` comprueba que ningún servicio referencie a otro y `tools/smoke-mvp.sh` es la prueba de humo de 13 pasos descrita en 7.1.4. El despliegue y las operaciones de negocio con servicios reales requieren evidencia independiente. No se encontraron archivos de prueba `.feature` en los repositorios.
+**Verificaciones de calidad**
+
+Las pruebas del cliente se ejecutan con el runner nativo de Node. En la revisión de este ZIP se ejecutaron `npm test` (13 pruebas aprobadas) y `npm run build` (compilación correcta, con aviso de tamaño de algunos bloques JavaScript). Las pruebas de contrato y los recorridos con respuestas simuladas se registran como evidencia de esos entornos. El despliegue y las operaciones de negocio con servicios reales requieren evidencia independiente.
+
+El backend entregado incluye proyectos de pruebas .NET y un script de humo. El enunciado solicita también archivos de prueba `.feature` para Web Services. Esos archivos no se encontraron en el ZIP revisado y se deben recuperar o incorporar desde el repositorio correspondiente.
+
 
 ```bash
 dotnet test backend-aw-smartstay.sln -c Release   # Pruebas unitarias del backend
@@ -256,6 +287,17 @@ npm run typecheck                                 # Verificación de tipos (en f
 ### 7.1.3. Source Code Style Guide & Conventions.
 
 El equipo adopta convenciones de nomenclatura y guías de estilo estandarizadas para mantener la coherencia, legibilidad y escalabilidad del código. Variables, funciones, clases y archivos se nombran en **inglés**, según las convenciones de cada lenguaje.
+
+**Kotlin (Android Studio)**
+
+Referencias: [Kotlin Coding Conventions](https://kotlinlang.org/docs/coding-conventions.html) y [Android Kotlin Style Guide](https://developer.android.com/kotlin/style-guide).
+
+- **PascalCase** para clases y actividades (`LoginActivity`, `RoomManagementActivity`).
+- **camelCase** para variables, funciones y parámetros (`guestName`, `validateLogin()`).
+- Organización modular por paquetes (`activities`, `services`, `models`, `adapters`).
+- Nombres descriptivos y consistentes para layouts XML y recursos visuales.
+
+Componentes utilizados: `Activity`, `Fragment`, `RecyclerView`, `Intent`, `ViewModel`, Firebase y layouts XML.
 
 **C# y ASP.NET Core (backend)**
 
@@ -295,6 +337,9 @@ Referencias: [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/
 - Componentes funcionales con hooks; la sesión del usuario se comparte mediante un contexto (`state/session.tsx`).
 - Organización por carpetas de responsabilidad: `api`, `components`, `screens`, `state` y `viewer`.
 - TypeScript en modo estricto (`"strict": true`), verificado con `npm run typecheck`.
+**JavaScript y Vue**
+
+La aplicación web utiliza componentes de archivo único `.vue`, con `<script setup>` en las vistas revisadas. Los nombres de archivo usan minúsculas y guiones, como `booking-form.vue`. Las funciones y variables se nombran en camelCase. La presentación, las reglas del dominio y el acceso HTTP se ubican en carpetas diferenciadas. Los textos de interfaz se centralizan en `src/locales/es.json` y `src/locales/en.json`. La comprobación disponible se ejecuta con `npm test` y `npm run build`.
 
 **Buenas prácticas comunes**
 
@@ -371,6 +416,8 @@ docker compose -f compose.microservices.yml ps
 ```
 
 Las migraciones se ejecutan una por servicio y de forma secuencial, nunca en paralelo. El comando `seed` agrega usuarios y datos de demostración sin borrar datos existentes; conviene ejecutarlo en una base destinada a la demo. El backend incluye la migración `20261109000000_AddRoomLayout` de Accommodations, que persiste la distribución de las habitaciones para el visor 3D.
+Las migraciones se ejecutan una por servicio y de forma secuencial, nunca en paralelo. El comando `seed` prepara datos de demostración. Ejecutarlo en una base destinada a la demo y registrar la revisión del repositorio utilizada. El backend incluye la migración `20261109000000_AddRoomLayout` de Accommodations.
+Las migraciones se ejecutan una por servicio y de forma secuencial, nunca en paralelo. El comando `seed` agrega usuarios de demostración sin borrar datos existentes.
 
 **Arranque diario** (imágenes ya construidas y base inicializada):
 
@@ -460,12 +507,25 @@ La aplicación móvil del huésped está desarrollada con **React Native y Expo*
 - **Paneles informativos:** área, tipo de piso (por ejemplo, *Porcelain* o *Wood*), camas (por ejemplo, *King, 1 plaza*) y capacidad en huéspedes, entregados por el backend junto con la escena.
 
 Las reservas creadas desde la aplicación móvil quedan en estado `PendingPayment`, porque la aplicación no incluye el módulo de pago; la confirmación o expiración se gestiona desde el backend o la web.
+El cliente se prepara en un entorno Node compatible con el proyecto y se conecta al gateway mediante `VITE_MOVILDEV_API_URL`. El valor es el origen HTTP o HTTPS, sin el sufijo `/api/v1`, que el cliente añade. Los archivos de entorno de Vite contienen configuración pública y se incorporan al build. Las claves de DeepSeek y las credenciales de infraestructura corresponden al backend.
+
+1. En la raíz del frontend, instalar dependencias con `npm install`, o con `npm ci` si se recupera el lockfile del repositorio.
+2. Configurar el origen del gateway en `.env.development.local` y ejecutar `npm run dev`. Para una prueba local, usar `http://localhost:8080` si coincide con el puerto del gateway.
+3. Ejecutar `npm test` y `npm run build`. Configurar el origen de producción antes de compilar.
+4. Publicar el contenido de `dist/` en un alojamiento estático y configurar el retorno de `index.html` para las rutas de Vue Router, como `/catalog`. Si la web se sirve por HTTPS, usar también un gateway HTTPS.
+5. Verificar el catálogo y las rutas privadas desde el origen publicado. Si se utiliza el túnel temporal, mantener el gateway activo y reconstruir el frontend cuando cambie la URL.
+
+El README del frontend registra pruebas unitarias y compilación, consultas públicas al gateway real y flujos de navegador con respuestas simuladas. La prueba con cuentas reales de demostración y el enlace de despliegue web definitivo quedan por confirmar. El ZIP web no incluye un workflow de publicación.
+
+**Mobile Application Deployment**
 
 ![Habitación 3D - Cusco Andean Lodge #201](assets/images/cap7/mobile-room-3d-cusco-201.png)
 
 *Visor de Habitación 3D de la habitación #201 del Cusco Andean Lodge (42 m²), con las paredes visibles, una cama King y dos camas de 1 plaza.*
 
 ![Habitación 3D - Grand Hotel Bolivar #101](assets/images/cap7/mobile-room-3d-bolivar-101.png)
+**Evidencia por incorporar:** captura de la app móvil en el emulador o un dispositivo de prueba.
+![Android Studio Emulator](assets/Chapter-IIII//android-studio-emulator.jpg)
 
 *Visor de Habitación 3D de la habitación #101 del Grand Hotel Bolivar (10.5 m²), con una cama de 1 plaza y piso de madera.*
 
@@ -483,6 +543,10 @@ La Landing Page se despliega con **GitHub Actions** en GitHub Pages: https://mov
 **Limitaciones conocidas**
 
 - IoT para domótica está definido como diseño en el capítulo IV. La integración con un gateway IoT y la prueba de comandos y telemetría quedan pendientes en la versión entregada. ActiveMQ documenta mensajería entre servicios.
+- El código entregado no aporta evidencia de un componente Web3 desplegado. El visor disponible es una experiencia 3D/360° en el navegador.
+
+
+- IoT para domótica está definido como diseño en el capítulo IV. La integración con un gateway IoT y la prueba de comandos y telemetría quedan pendientes en la versión entregada. ActiveMQ documenta mensajería entre servicios.
 - El código entregado no aporta evidencia de un componente Web3 desplegado. Los visores disponibles son una experiencia 3D/360° en la web y en la aplicación móvil.
 - La aplicación móvil implementada es la del huésped: login, búsqueda, reservas y visores 3D/360°. La aplicación del staff, las notificaciones push (Firebase), los pagos y Concierge en móvil figuran en el diseño, pero no están en el código entregado. La plantilla Android de compartición Nearby está en `client-templates/android-nearby` del backend.
 - El visor móvil carga Three.js desde un CDN, por lo que requiere conexión a Internet. La vista 3D es una representación esquemática basada en las dimensiones y la distribución de la habitación, no un modelo fotorrealista.
@@ -490,3 +554,202 @@ La Landing Page se despliega con **GitHub Actions** en GitHub Pages: https://mov
 - La base MySQL gratuita de filess.io tiene límites de espacio y conexiones, por lo que se usan pocos datos, una instancia por API y `Pooling=false`.
 - Una sola base y credenciales compartidas son una simplificación académica; en producción cada servicio tendría su propia base.
 - El túnel de Cloudflare es temporal y adecuado para demostraciones, no para producción.
+
+### 7.2.1. Sprint 1
+
+#### 7.2.1.1. Sprint Planning 1.
+
+A través de una reunión en la plataforma Discord, se planteó el inicio del Sprint 1. Durante la sesión se discutieron los objetivos principales, el cronograma de trabajo y la distribución de tareas para el desarrollo de la presencia digital de la startup.
+
+| Sprint #                         | Sprint 1                                                                                                                                                                                          |
+|----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Sprint Planning Background**   |                                                                                                                                                                                                   |
+| Date                             | 2026-10-19                                                                                                                                                                                        |
+| Time                             | 09:30 pm (GMT-5)                                                                                                                                                                                  |
+| Location                         | Modalidad remota mediante la plataforma Discord                                                                                                                                                   |
+| Prepared By                      | Howard Robles, Guillermo Arturo                                                                                                                                                                   |
+| Attendees (to planning meeting)  | Arévalo Meza, John Telesforo <br /> Howard Robles, Guillermo Arturo <br /> Santur Tello, Andrea Elizabeth <br /> Verona Flores, Ítalo Sebastián <br />|
+| Sprint n-1 Review Summary        | No hubo sprint anterior                                                                                                                                                                           |
+| Sprint n-1 Retrospective Summary | No hubo sprint anterior                                                                                                                                                                           |
+| **Sprint Goal & User Stories**   |                                                                                                                                                                                                   |
+| Sprint 1 Goal                    | Entregar una primera versión de la landing page de SmartStay para que los administradores de hoteles y los huéspedes puedan conocer los beneficios de la plataforma según su perfil, consultar casos de éxito e información de la empresa, y solicitar una demostración o contactar al equipo comercial.                                                                                                                                                                                                 |
+| Sprint 1 Velocity                | 15                                                                                                                                                                                                  |
+| Sum of Story Points              | 15                                                                                                                                                                                                 |
+
+#### 7.2.1.2. Sprint Backlog 1.
+
+| ID | Historia de usuario | Story Points |
+|---|---|---:|
+| US-24 | Como visitante, quiero encontrar información según mi perfil de administrador de hotel o huésped para entender los beneficios de SmartStay. | 5 |
+| US-26 | Como visitante interesado, quiero consultar casos de éxito y testimonios de hoteles para evaluar cómo SmartStay puede aportar a la operación hotelera. | 5 |
+| US-27 | Como visitante interesado, quiero solicitar una demostración y contactar al equipo comercial para conocer mejor la plataforma. | 3 |
+| US-28 | Como visitante, quiero conocer la misión, la visión y los valores de SmartStay para entender la filosofía de la empresa. | 2 |
+| | **Sum of Story Points** | **15** |
+
+
+| Work-item / Task | Description | Estimation (hours) |
+|---|---|---:|
+| US24-01 | Definir los beneficios y las llamadas a la acción para administradores de hoteles y huéspedes. | 2 |
+| US24-02 | Implementar la navegación y las secciones de beneficios por perfil en la landing page. | 3 |
+| US24-03 | Verificar en escritorio y móvil que ambos perfiles encuentren su sección en menos de tres clics. | 2 |
+| US26-01 | Seleccionar y redactar los casos de éxito y testimonios con contenido validado por el equipo. | 2 |
+| US26-02 | Implementar la sección de casos de éxito y testimonios con tarjetas adaptables. | 2 |
+| US26-03 | Verificar que las tarjetas se lean correctamente en escritorio y móvil. | 1 |
+| US27-01 | Implementar el botón «Solicitar demo» y el formulario de contacto comercial. | 2 |
+| US27-02 | Validar los campos obligatorios y mostrar mensajes de confirmación y error. | 2 |
+| US27-03 | Probar el envío al canal comercial configurado y comprobar la respuesta al visitante. | 1 |
+| US28-01 | Redactar el contenido de misión, visión y valores. | 1 |
+| US28-02 | Implementar la sección «Sobre nosotros» y enlazarla desde la navegación o el pie de página. | 1 |
+| US28-03 | Verificar que el enlace funcione y que el contenido sea legible en móvil. | 1 |
+| | **Total de horas estimadas** | **20** |
+
+#### 7.2.1.3. Development Evidence for Sprint Review.
+
+***Backend***
+
+Cambios en los microservicios, la base de datos, el entorno Docker y las integraciones del backend.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| backend | main | [`67323de`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/67323dec1766d0fb8e46b6579f72571d4d0a9349) | Merge branch 'release/0.2.1' into main | Integración de la rama de publicación `release/0.2.1` en `main`. | 11/11/2026 |
+| backend | main | [`e308b39`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/e308b39f2bed003bef0042c54aa255c1351f6a11) | feat(sln): add new project for smartstay.database and configure build settings. | Incorporación de `SmartStay.Database` a la solución y configuración de su compilación. | 11/11/2026 |
+| backend | main | [`1b7e2d5`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/1b7e2d534137ad316b46d15659d0facbd64bb4a3) | feat(database): add separate inbox tables for bookings, payments, and analytics. | Creación de tablas inbox separadas para Bookings, Payments y Analytics. | 11/11/2026 |
+| backend | main | [`dd188e5`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/dd188e5875102dc1f1990efa05bf392d9e3354e5) | Merge pull request #4 from 1ASI0728-9077-SmartStay-Movildev/develop | Integración de los cambios de `develop` mediante el PR #4. | 11/11/2026 |
+| backend | main | [`6d91c99`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/6d91c9988592b5df71f4022d2fb8e0e473d39f99) | Merge pull request #3 from 1ASI0728-9077-SmartStay-Movildev/feature/deployment | Integración de `feature/deployment` mediante el PR #3. | 11/11/2026 |
+| backend | main | [`62da73b`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/62da73b23eb7e7d2b0219231a6563e89774df34b) | docs: update readme with demo setup instructions for smartstay and cloudflare tunnel installation. | Actualización del README con los pasos para preparar la demo e instalar Cloudflare Tunnel. | 11/11/2026 |
+| backend | main | [`bee2f3f`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/bee2f3f57e22db1f1989a369e6d72c46bffe470b) | refactor(database): rename inbox message tables and update connection string handling for payments and accommodations. | Renombrado de tablas inbox y ajustes en las cadenas de conexión de Payments y Accommodations. | 11/11/2026 |
+| backend | main | [`03b7933`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/03b7933f2d7177c2c6296437e08cb1407b6a7362) | refactor(config): clear connection strings in appsettings.json for security. | Retiro de las cadenas de conexión de `appsettings.json`. | 11/11/2026 |
+| backend | main | [`0d50840`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/0d5084058712ccdf1025e737af093f9f68f12ef4) | refactor(database): update connection string handling and table naming conventions for accommodations and analytics. | Ajustes en el manejo de conexiones y en los nombres de tablas de Accommodations y Analytics. | 11/11/2026 |
+| backend | main | [`cfb456a`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/cfb456af3e46e912fa172826f0a02faa26b7fd7e) | refactor(docker): update mysql service configuration and remove migration scripts. | Actualización de MySQL en Docker y retiro de scripts de migración. | 11/11/2026 |
+| backend | main | [`c18f739`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/c18f739dd5f9f290436690f50a3fd6b413f5ef53) | Merge branch '3d-model' into develop | Integración de la rama `3d-model` en `develop`; el commit forma parte del historial de `main`. | 11/11/2026 |
+| backend | main | [`6178666`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/6178666bc14699723ee3b671b3580194100df98d) | fix(accommodations): corrige spawn de la escena VR | Corrección del punto de aparición del usuario en la escena de realidad virtual. | 10/11/2026 |
+| backend | main | [`41a52ac`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/41a52ac35c819baef904b0c9c40866927f8c4158) | feat: complete room layout validation and VR support | Finalización de la validación de la distribución de habitaciones y del soporte de realidad virtual. | 09/11/2026 |
+| backend | main | [`7fd2b55`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/7fd2b557674ceb64ab3f0a643c91a2b5a3970b54) | feat(frontend): add Vue 3D room designer template | Incorporación de una plantilla Vue para diseñar habitaciones en 3D. | 08/11/2026 |
+| backend | main | [`afd4cee`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/afd4cee4a532acacd885167252601c64e50d835b) | feat(api): expose room layout and VR endpoints | Exposición de endpoints para la distribución de habitaciones y las vistas de realidad virtual. | 08/11/2026 |
+| backend | main | [`dbb0672`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/dbb0672dbfd0e5d9531eed93b3c97830ea91f155) | feat(accommodations): add layout validation and VR contracts | Incorporación de validaciones de la distribución y contratos para realidad virtual. | 08/11/2026 |
+| backend | main | [`0e0dba8`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/0e0dba8dd953dbf201d6350229296435763185d9) | feat(accommodations): persist room layout metadata | Persistencia de los metadatos de la distribución de las habitaciones. | 08/11/2026 |
+| backend | main | [`85cbcd7`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/85cbcd7ed905865f7e4abe85dc6e40796e53493e) | first commit | Actualización de una línea del README. | 04/11/2026 |
+| backend | main | [`8aa142e`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/8aa142ef75897527a7960491e698b4d6281bbf10) | fix(infra): update docker healthchecks, fix publish --no-restore, BOM in SQL, and HTTP 403 authorization | Correcciones en los chequeos de salud de Docker, la publicación con `--no-restore`, el BOM de SQL y la autorización HTTP 403. | 02/11/2026 |
+| backend | main | [`b09f0cb`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/b09f0cb2a4dcff0ce37298203f8230aff19fb717) | fix(security): resolve audit vulnerabilities in payments atomicity, IAM session revocation, tenant boundaries and secrets | Correcciones de auditoría en atomicidad de pagos, revocación de sesiones de IAM, aislamiento entre hoteles y manejo de secretos. | 02/11/2026 |
+| backend | main | [`140e2ca`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/140e2ca941f645d9bc1f12719e14ca876841791c) | fix(mvp): close all feedback gaps in Concierge truth, Bookings concurrency and permissions, 360 tour, Nearby P2P and smoke E2E | Correcciones en Concierge, concurrencia y permisos de reservas, recorrido 360°, Nearby P2P y pruebas de extremo a extremo. | 27/10/2026 |
+| backend | main | [`4f4249c`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/4f4249c10494453014f88a23d3a9e457b90541e5) | feat(mvp): complete Concierge microservice, 360 tour assets, Nearby Android templates and smoke verification | Finalización de Concierge, recursos para recorridos 360°, plantillas Nearby de Android y pruebas de humo. | 27/10/2026 |
+| backend | main | [`9efb8f0`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/9efb8f0f5de4c13ebcc07e2518a0d60cbe0080e8) | feat(core): complete Phase 1 reliable core, room search, availability check, ownership enforcement and reservation expiration | Incorporación de búsqueda de habitaciones, consulta de disponibilidad, verificación de titularidad y vencimiento de reservas. | 27/10/2026 |
+| backend | main | [`1bd34a1`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/1bd34a105cfa0b844a140aaca20b73f54a837901) | chore(mvp): complete Phase 0 baseline, cleanup manifest, domain tests porting and monolith retirement | Preparación de la base del MVP, limpieza del manifiesto, traslado de pruebas de dominio y retiro del monolito. | 27/10/2026 |
+| backend | main | [`0d0883b`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/0d0883bd5040dec5ce50232872739bfdc18d8e2a) | feat(ops): complete Phase 9 monolith decommissioning, operations runbook, compose healthchecks and migrations automation | Retiro del monolito, guía de operaciones, chequeos de salud en Compose y automatización de migraciones. | 26/10/2026 |
+| backend | main | [`7ddc1b4`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/7ddc1b48c6e323c28dd3463504086375709885ec) | feat(analytics): complete Phase 8 extraction of SmartStay.Analytics, autonomous projections, migrations and gateway routing | Separación de Analytics como microservicio con proyecciones autónomas, migraciones y rutas en el gateway. | 26/10/2026 |
+| backend | main | [`346098b`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/346098bca604fd09b3c1d7fda86510eef12a157d) | feat(iam): complete Phase 7 extraction of SmartStay.IAM, internal token verification, tests and gateway routing | Separación de IAM como microservicio con verificación interna de tokens, pruebas y rutas en el gateway. | 26/10/2026 |
+| backend | main | [`2c59b85`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/2c59b851659b76c72ce550d02fabb58de4e873d8) | feat(profiles): complete Phase 6 extraction of SmartStay.Profiles, migrations, tests and gateway routing | Separación de Profiles como microservicio con migraciones, pruebas y rutas en el gateway. | 26/10/2026 |
+| backend | main | [`8dcd954`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/8dcd95471add5e557c822fdba45b4b4b1c89879a) | feat(payments): complete Phase 5 extraction of SmartStay.Payments, outbox/inbox messaging, idempotency, saga and gateway routing | Separación de Payments como microservicio con mensajería outbox/inbox, idempotencia, saga y rutas en el gateway. | 26/10/2026 |
+| backend | main | [`e79f2bd`](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/e79f2bdb77eee7c8f98e398918b151724c8daee8) | feat(bookings): complete Phase 4 extraction of SmartStay.Bookings, physical night locks, tests and gateway routing | Separación de Bookings como microservicio con bloqueos por noche, pruebas y rutas en el gateway. | 26/10/2026 |
+
+***Frontend web***
+
+Integración de los módulos web con la API y publicación de la versión 0.2.1.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| frontend-web | main | [`8537005`](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-web/commit/8537005a6e0e865f2cb65ee252eb03d4dec4022b) | Merge branch 'release/0.2.1' into main | Integración de la rama de publicación `release/0.2.1` en `main`. | 11/11/2026 |
+| frontend-web | main | [`a3799a9`](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-web/commit/a3799a996e4a1b4566f1e4953e9d279ef8701a96) | Merge pull request #1 from 1ASI0728-9077-SmartStay-Movildev/feature/menu | Integración de `feature/menu` mediante el PR #1. | 11/11/2026 |
+| frontend-web | main | [`b245b7b`](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-web/commit/b245b7b35718563e26ec7b08e2e5c7dd805e31c4) | docs: update readme.md with project setup, functionality, and validation details. | Actualización del README con la configuración, las funcionalidades y los pasos de validación. | 11/11/2026 |
+| frontend-web | main | [`5992fc3`](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-web/commit/5992fc3b60c513830351cc54261d1c58cbf24332) | feat(payments): add payment processing components with api integration for booking payments. | Incorporación de componentes e integración con la API para pagar reservas. | 11/11/2026 |
+| frontend-web | main | [`38c8ce1`](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-web/commit/38c8ce1c46e2f699dc4e67915fdeb1ed03dc62b5) | feat(profiles): add profile management components with api integration for user profiles. | Incorporación de componentes e integración con la API para gestionar perfiles. | 11/11/2026 |
+| frontend-web | main | [`251e43d`](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-web/commit/251e43d8d071b5ba6b3384a363b3ba1095053185) | feat(concierge): add chat functionality with request handling and api integration. | Incorporación del chat de Concierge y del manejo de solicitudes a la API. | 11/11/2026 |
+| frontend-web | main | [`5e654e7`](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-web/commit/5e654e7b360950ebc0810291166443e2e9068c9e) | feat(bookings): add booking detail, form, and listings components with api integration. | Incorporación del detalle, formulario y listado de reservas con integración a la API. | 11/11/2026 |
+| frontend-web | main | [`0ca9ba8`](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-web/commit/0ca9ba8c1fdf91568fdecaf36d763340fab64268) | feat(analytics): add analytics component and api integration for monthly performance metrics. | Incorporación de la vista de indicadores mensuales y su integración con la API. | 11/11/2026 |
+| frontend-web | main | [`7e042d2`](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-web/commit/7e042d2db560389327736b1fe6a08c47099b7bec) | feat: implement error normalization and http client setup for api requests. | Configuración del cliente HTTP y normalización de errores en las solicitudes a la API. | 11/11/2026 |
+| frontend-web | main | [`476ba08`](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-web/commit/476ba082cfc667c99a398986f90b6cf207ff720a) | feat(accommodations): add accommodations component and api integration for hotel and room listings. | Incorporación del listado de hoteles y habitaciones con integración a la API. | 11/11/2026 |
+
+***Frontend móvil***
+
+Implementación de la estructura inicial del MVP móvil y de las vistas 3D.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| frontend-movil | master | [`81a946c`](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-movil/commit/81a946c72cde8ca4d548e27916dfa112b74ec778) | Merge pull request #2 from 1ASI0728-9077-SmartStay-Movildev/develop | Integración de `develop` en `master` mediante el PR #2. | 12/11/2026 |
+| frontend-movil | master | [`1049dec`](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-movil/commit/1049decac9b7326373479aa7d3354e0bcf65813f) | Merge pull request #1 from 1ASI0728-9077-SmartStay-Movildev/feature/3D-view | Integración de `feature/3D-view` mediante el PR #1. | 12/11/2026 |
+| frontend-movil | master | [`0afd74b`](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-movil/commit/0afd74baa96450133e8836381c162e7cb21f68c2) | feat: Add 3d views | Incorporación de las vistas 3D en la aplicación móvil. | 12/11/2026 |
+| frontend-movil | master | [`b782fca`](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-movil/commit/b782fcafa661bff2f6d95281f3cac949d845c8c0) | feat: First structure & mvp | Implementación de la estructura inicial de la aplicación móvil y su MVP. | 12/11/2026 |
+
+#### 7.2.1.4. Testing Suite Evidence for Sprint Review.
+
+No se realizaron pruebas unitarias ni de integración durante este sprint, ya que el enfoque principal fue establecer la base del proyecto y garantizar la funcionalidad esencial de la landing page y los módulos de IAM y Suscriptions. Las pruebas se planificarán para los próximos sprints, una vez que se hayan consolidado las funcionalidades básicas y se cuente con un entorno más estable para realizar pruebas exhaustivas.
+
+#### 7.2.1.5. Execution Evidence for Sprint Review.
+
+A continuación, se muestra un video con los avances realizados durante el Sprint 1.
+
+Video del sprint1:
+
+<img src="assets/images/cap7/video-execution-1.png" alt="cap7" style="height: 500px !important; width: 700px !important;">
+
+Enlace del video: [Video Sprint1](https://youtu.be/ByMxDpFIc1c)
+
+Duración: 0:00 - 01:40
+
+#### 7.2.1.6. Services Documentation Evidence for Sprint Review.
+
+Durante el Sprint 1 se avanzó en el diseño de la landing page de SmartStay y se desarrollaron las primeras funcionalidades de la plataforma web y móvil.
+
+- Se diseñó la landing page para presentar los beneficios de SmartStay a administradores de hoteles y huéspedes.
+- Se integró el frontend web con la API para el inicio de sesión, la consulta del catálogo y la gestión de reservas.
+- Se implementó la estructura inicial de la aplicación móvil y se incorporaron las vistas 3D.
+- Se verificó el flujo de inicio de sesión, consulta del catálogo, creación, consulta y cancelación de una reserva.
+
+#### 7.2.1.7. Software Deployment Evidence for Sprint Review.
+
+El backend de SmartStay se preparó para la demo con Docker Compose. Los siete microservicios .NET, ActiveMQ y el gateway Nginx se ejecutan en una computadora del equipo. MySQL está alojado en filess.io, por lo que los datos se conservan al detener los contenedores.
+
+- **Base de datos.** Se configuró una base MySQL compartida en filess.io y se aplicaron las migraciones. Los seis servicios que usan MySQL mantienen sus propias tablas e historial de migraciones. Concierge funciona sin base de datos. La conexión se configura con `MYSQL_CONNECTION_STRING` en un archivo `.env` local, excluido de Git.
+- **Ejecución del backend.** Docker Compose levanta los servicios y Nginx reúne las rutas de la API en `http://localhost:8080`. Se verificaron el estado del gateway y el flujo de inicio de sesión, consulta del catálogo, creación, consulta y cancelación de una reserva.
+- **Acceso para la demo.** Cloudflare Tunnel permite exponer el gateway mediante una URL HTTPS temporal. Esa dirección sirve como URL base para conectar el frontend. El acceso público depende de que la computadora, Docker y el túnel sigan activos.
+
+Los pasos para iniciar el backend, comprobar `/health` y abrir el túnel quedaron documentados en el [README del backend](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/blob/67323de/README.md).
+
+#### 7.2.1.8. Team Collaboration Insights during Sprint 1.
+
+Se crearon ramas específicas para cada actions (feature/[actions-entite-command/query]), permitiendo un trabajo paralelo organizado.
+
+Cada miembro del equipo asumió la responsabilidad de desarrollar una o más secciones del Landing page y app web. Se realizaron commits frecuentes, registrando avances de manera continua y detallada. Las funcionalidades desarrolladas se integraron mediante Pull Requests hacia la rama develop con ayuda de la herramienta GitFlowHelper. Se mantuvo una comunicación constante mediante la plataforma Discord para coordinar avances y resolver dudas en tiempo real. Se aplicaron buenas prácticas de programación, control de versiones y colaboración en equipo.
+
+***Backend***
+
+**Analíticos de colaboración**
+
+Permite visualizar y analizar la participación del equipo en tareas colaborativas, identificando el nivel de actividad y compromiso de cada miembro para optimizar la coordinación y la productividad.
+
+<img src="assets/images/cap7/Analytics_Colaborations_Backend_1.png" alt="cap5" style="height: 500px !important; width: 700px !important;">
+
+**Analíticos de commits de GitHub**
+
+Muestra el historial y frecuencia de commits realizados en GitHub, ayudando a evaluar el ritmo de desarrollo, la contribución individual y detectar posibles cuellos de botella en el flujo de trabajo.
+
+<img src="assets/images/cap7/Analytics_Commitss_Backend_1.png" alt="cap5" style="height: 500px !important; width: 700px !important;">
+
+***Frontend móvil***
+
+**Analíticos de colaboración**
+
+Permite visualizar y analizar la participación del equipo en tareas colaborativas, identificando el nivel de actividad y compromiso de cada miembro para optimizar la coordinación y la productividad.
+
+<img src="assets/images/cap7/Analytics_Colaborations_Front_Movil_1.png" alt="cap5" style="height: 500px !important; width: 700px !important;">
+
+**Analíticos de commits de GitHub**
+
+Muestra el historial y frecuencia de commits realizados en GitHub, ayudando a evaluar el ritmo de desarrollo, la contribución individual y detectar posibles cuellos de botella en el flujo de trabajo.
+
+<img src="assets/images/cap7/Analytics_Commitss_Front_Movil_1.png" alt="cap5" style="height: 500px !important; width: 700px !important;">
+
+***Frontend web**
+
+**Analíticos de colaboración**
+
+Permite visualizar y analizar la participación del equipo en tareas colaborativas, identificando el nivel de actividad y compromiso de cada miembro para optimizar la coordinación y la productividad.
+
+<img src="assets/images/cap7/Analytics_Colaborations_Front_Web_1.png" alt="cap5" style="height: 500px !important; width: 700px !important;">
+
+**Analíticos de commits de GitHub**
+
+Muestra el historial y frecuencia de commits realizados en GitHub, ayudando a evaluar el ritmo de desarrollo, la contribución individual y detectar posibles cuellos de botella en el flujo de trabajo.
+
+<img src="assets/images/cap7/Analytics_Commitss_Front_Web_1.png" alt="cap5" style="height: 500px !important; width: 700px !important;">
+
