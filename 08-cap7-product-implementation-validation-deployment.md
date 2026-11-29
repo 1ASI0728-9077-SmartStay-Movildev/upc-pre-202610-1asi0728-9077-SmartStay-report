@@ -745,3 +745,53 @@ Muestra el historial y frecuencia de commits realizados en GitHub, ayudando a ev
 
 <img src="assets/images/cap7/Analytics_Commitss_Front_Web_1.png" alt="cap5" style="height: 500px !important; width: 700px !important;">
 
+### 7.2.1. Sprint 2
+
+#### 7.2.1.1. Sprint Planning 2.
+
+La planificación del Sprint 2 toma como base los avances del sprint anterior en la landing page, las aplicaciones web y móvil, y los servicios del backend. Se propone completar la integración de las funcionalidades principales y verificar su funcionamiento mediante pruebas del flujo de autenticación, consulta del catálogo y gestión de reservas.
+
+| Sprint #                         | Sprint 1                                                                                                                                                                                          |
+|----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Sprint Planning Background**   |                                                                                                                                                                                                   |
+| Date                             | 2026-11-19                                                                                                                                                                                        |
+| Time                             | 09:30 pm (GMT-5)                                                                                                                                                                                  |
+| Location                         | Modalidad remota mediante la plataforma Discord                                                                                                                                                   |
+| Prepared By                      | Howard Robles, Guillermo Arturo                                                                                                                                                                   |
+| Attendees (to planning meeting)  | Arévalo Meza, John Telesforo <br /> Howard Robles, Guillermo Arturo <br /> Santur Tello, Andrea Elizabeth <br /> Verona Flores, Ítalo Sebastián <br />|
+| Sprint n-1 Review Summary        | Durante el Sprint 1 se diseñó la landing page, se integraron funcionalidades del frontend web con la API y se implementaron la estructura inicial de la aplicación móvil y las vistas 3D. También se preparó el backend con Docker Compose, MySQL en filess.io y acceso temporal mediante Cloudflare Tunnel.                                                                                                                                                                           |
+| Sprint n-1 Retrospective Summary | Para el cierre del proyecto se prioriza completar la integración, corregir errores y registrar evidencias de pruebas. Se requiere que las historias seleccionadas, los resultados demostrados y la documentación final sean consistentes.                                                                                                                                                                           |
+| **Sprint Goal & User Stories**   |                                                                                                                                                                                                   |
+| Sprint 2 Goal                    | Entregar la versión final de SmartStay con las funcionalidades comprometidas integradas en las aplicaciones web y móvil, verificadas mediante pruebas, y acompañadas de documentación y un entorno de demostración operativo para la presentación final.                                                                                                                                                                                                 |
+| Sprint 2 Velocity                | 15                                                                                                                                                                                                  |
+| Sum of Story Points              | 15                                                                                                                                                                                                 |
+
+#### 7.2.1.2. Sprint Backlog 2.
+
+| ID | Historia de usuario | Story Points |
+|---|---|---:|
+| US-01 | Como nuevo usuario, quiero registrarme en SmartStay validando mi correo electrónico para acceder a las funcionalidades según mi rol. | 3 |
+| US-02 | Como usuario registrado, quiero iniciar sesión de forma segura para acceder a mi panel personalizado según mi rol. | 3 |
+| US-05 | Como administrador, quiero un panel centralizado con información clave para gestionar mi hotel de forma eficiente. | 8 |
+| US-06 | Como administrador, quiero gestionar todos los estados de las habitaciones para optimizar las operaciones diarias. | 5 |
+| US-07 | Como administrador, quiero gestionar todas las reservas en un solo lugar para evitar el overbooking y optimizar la ocupación. | 8 |
+| | **Sum of Story Points** | **27** |
+
+| Work-item / Task | Description | Estimation (hours) |
+|---|---|---:|
+| US24-01 | Definir los beneficios y las llamadas a la acción para administradores de hoteles y huéspedes. | 2 |
+| US24-02 | Implementar la navegación y las secciones de beneficios por perfil en la landing page. | 3 |
+| US24-03 | Verificar en escritorio y móvil que ambos perfiles encuentren su sección en menos de tres clics. | 2 |
+| US26-01 | Seleccionar y redactar los casos de éxito y testimonios con contenido validado por el equipo. | 2 |
+| US26-02 | Implementar la sección de casos de éxito y testimonios con tarjetas adaptables. | 2 |
+| US26-03 | Verificar que las tarjetas se lean correctamente en escritorio y móvil. | 1 |
+| US27-01 | Implementar el botón «Solicitar demo» y el formulario de contacto comercial. | 2 |
+| US27-02 | Validar los campos obligatorios y mostrar mensajes de confirmación y error. | 2 |
+| US27-03 | Probar el envío al canal comercial configurado y comprobar la respuesta al visitante. | 1 |
+| US28-01 | Redactar el contenido de misión, visión y valores. | 1 |
+| US28-02 | Implementar la sección «Sobre nosotros» y enlazarla desde la navegación o el pie de página. | 1 |
+| US28-03 | Verificar que el enlace funcione y que el contenido sea legible en móvil. | 1 |
+| | **Total de horas estimadas** | **20** |
+
+#### 7.2.1.3. Development Evidence for Sprint Review.
+
