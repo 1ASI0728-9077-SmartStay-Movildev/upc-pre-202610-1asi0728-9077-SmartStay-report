@@ -4,8 +4,6 @@
 
 ## 7.1. Software Configuration Management.
 
-La gestión de configuración de Smart Stay define cómo se prepara el entorno de desarrollo, cómo se versiona el código, qué convenciones se siguen y cómo se construye, empaqueta y ejecuta la solución. El backend está compuesto por **siete microservicios en ASP.NET Core (.NET 9)**: IAM, Accommodations, Bookings, Payments, Profiles, Analytics y Concierge. Se ejecutan como contenedores Docker detrás de un gateway **Nginx**, con mensajería en **ActiveMQ** y persistencia en **MySQL**. Los clientes implementados son una **aplicación web en Vue 3** y una **aplicación móvil del huésped en React Native (Expo)**; ambas consumen únicamente el gateway. Estos clientes incluyen el visor de habitaciones en 3D y el recorrido 360°.
-La gestión de configuración de Smart Stay define cómo se prepara el entorno de desarrollo, cómo se versiona el código, qué convenciones se siguen y cómo se construye, empaqueta y ejecuta la solución. El backend está compuesto por **siete microservicios en ASP.NET Core (.NET 9)**: IAM, Accommodations, Bookings, Payments, Profiles, Analytics y Concierge. Se ejecutan como contenedores Docker detrás de un gateway **Nginx**, con mensajería en **ActiveMQ** y persistencia en **MySQL**. La solución incluye un cliente web en Vue y contempla aplicaciones móviles para el staff (Android nativo) y el huésped (Flutter). El código web y backend se revisó en los ZIP entregados. Los componentes móviles se describen según la documentación del equipo.
 La gestión de configuración de Smart Stay define cómo se prepara el entorno de desarrollo, cómo se versiona el código, qué convenciones se siguen y cómo se construye, empaqueta y ejecuta la solución. El backend está compuesto por **siete microservicios en ASP.NET Core (.NET 9)**: IAM, Accommodations, Bookings, Payments, Profiles, Analytics y Concierge. Se ejecutan como contenedores Docker detrás de un gateway **Nginx**, con mensajería en **ActiveMQ** y persistencia en **MySQL**. Los clientes son una aplicación Android nativa (Kotlin) para el staff operativo y una aplicación Flutter para el huésped.
 
 ### 7.1.1. Software Development Environment Configuration.
@@ -44,8 +42,6 @@ Métricas de seguimiento: burndown chart manual, velocity al cerrar cada Sprint 
 
 ![sprint_trello](assets/images/cap6/trello.jpg)
 **Evidencia por incorporar:** capturas o enlaces del tablero de los sprints 1 y 2.
-![sprint_trello](assets/trello.jpg)
-*Tablero Trello del Sprint 1 mostrando la organización de tareas*
 
 ![sprint_trello](assets/images/cap6/trello2.jpg)
 *Tablero Trello del Sprint 2 con Engineering Tasks en progreso*
@@ -541,10 +537,6 @@ La Landing Page se despliega con **GitHub Actions** en GitHub Pages: https://mov
 - La aplicación web se compila con `npm run build` y la aplicación móvil se prueba con Expo y se empaqueta con EAS Build; ninguno de los dos tiene todavía un workflow de CI/CD.
 
 **Limitaciones conocidas**
-
-- IoT para domótica está definido como diseño en el capítulo IV. La integración con un gateway IoT y la prueba de comandos y telemetría quedan pendientes en la versión entregada. ActiveMQ documenta mensajería entre servicios.
-- El código entregado no aporta evidencia de un componente Web3 desplegado. El visor disponible es una experiencia 3D/360° en el navegador.
-
 
 - IoT para domótica está definido como diseño en el capítulo IV. La integración con un gateway IoT y la prueba de comandos y telemetría quedan pendientes en la versión entregada. ActiveMQ documenta mensajería entre servicios.
 - El código entregado no aporta evidencia de un componente Web3 desplegado. Los visores disponibles son una experiencia 3D/360° en la web y en la aplicación móvil.
