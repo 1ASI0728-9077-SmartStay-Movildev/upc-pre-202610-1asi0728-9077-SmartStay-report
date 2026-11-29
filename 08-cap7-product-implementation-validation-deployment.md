@@ -793,5 +793,60 @@ La planificación del Sprint 2 toma como base los avances del sprint anterior en
 | US28-03 | Verificar que el enlace funcione y que el contenido sea legible en móvil. | 1 |
 | | **Total de horas estimadas** | **20** |
 
-#### 7.2.1.3. Development Evidence for Sprint Review.
+#### 7.2.2.3. Development Evidence for Sprint Review.
 
+**Backend**
+
+Se realizaron mejoras en reservas, pagos, Concierge y recorridos panorámicos. También se incorporaron pruebas de extremo a extremo y ajustes en la infraestructura de los microservicios.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| backend | main | `9cdfe7d` | Merge branch 'release/0.3.1' into main | Integración de la versión `release/0.3.1` en la rama principal. | 29/11/2026 |
+| backend | main | `6abf585` | Merge branch 'feature/andrea-smartstay-tf' into develop. | Integración de los cambios de `feature/andrea-smartstay-tf` en `develop`. | 29/11/2026 |
+| backend | main | `d976f63` | feat: add entity framework core package for database integration. | Incorporación del paquete Entity Framework Core para la integración con la base de datos. | 29/11/2026 |
+| backend | main | `989e1a1` | fix(accommodations): resolve panorama assets from stored tour paths | Corrección de la carga de recursos panorámicos a partir de las rutas guardadas de los recorridos. | 28/11/2026 |
+| backend | main | `89763ad` | feat(infra): expose individual swagger ui ports for all microservices | Habilitación de puertos individuales para consultar Swagger UI de cada microservicio. | 24/11/2026 |
+| backend | main | `c576c6d` | feat(testing): add four-tier e2e test suite and test runner harness | Incorporación de una suite de pruebas de extremo a extremo de cuatro niveles y una herramienta para ejecutarlas. | 24/11/2026 |
+| backend | main | `b039151` | feat(ui): integrate demo payment method activation and real-time purchase intent tracking | Integración de la activación del método de pago de demostración y del seguimiento de intenciones de compra en tiempo real. | 24/11/2026 |
+| backend | main | `2421c0b` | feat(concierge): introduce purchase intents orchestration, candidate evaluator and resilient worker | Incorporación de la orquestación de intenciones de compra, la evaluación de candidatos y un proceso de trabajo tolerante a fallos en Concierge. | 24/11/2026 |
+| backend | main | `f502288` | feat(payments): add demo payment method, atomic ledger movements and durable compensation consumer | Incorporación del método de pago de demostración, movimientos contables atómicos y un consumidor persistente para compensaciones. | 24/11/2026 |
+| backend | main | `eabb7ea` | feat(bookings): implement transactional outbox, booking quotes, room locks and durable payment consumer | Implementación de outbox transaccional, cotizaciones de reservas, bloqueos de habitaciones y un consumidor persistente de eventos de pago. | 24/11/2026 |
+| backend | main | `9770ad2` | feat(infra): configure mysql 8 service, healthchecks, seed fixes and dynamic dates in smoke test | Configuración de MySQL 8, verificaciones de salud, correcciones de datos iniciales y fechas dinámicas en las pruebas de humo. | 24/11/2026 |
+| backend | main | `67323de` | Merge branch 'release/0.2.1' into main | Integración de la versión `release/0.2.1` en la rama principal. | 11/11/2026 |
+| backend | main | `e308b39` | feat(sln): add new project for smartstay.database and configure build settings. | Incorporación de `SmartStay.Database` a la solución y configuración de su compilación. | 11/11/2026 |
+
+**Frontend**
+
+Se mejoró el registro de huéspedes, la interacción con Concierge y la exploración de habitaciones. En la aplicación móvil se incorporaron funcionalidades sin conexión, compartición mediante Nearby y bloqueo biométrico.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| frontend-web | main | `09c633e` | Merge branch 'release/0.3.1' into main | Integración de la versión `release/0.3.1` del frontend web en la rama principal. | 29/11/2026 |
+| frontend-web | main | `99c76a7` | docs: finish version 2. | Actualización de la documentación para el cierre de la versión 2. | 29/11/2026 |
+| frontend-web | main | `830e078` | Merge pull request #2 from 1ASI0728-9077-SmartStay-Movildev/feature/andrea-smartstay-tf | Integración de los cambios de `feature/andrea-smartstay-tf` mediante el PR #2. | 29/11/2026 |
+| frontend-web | main | `410be7f` | feat(iam): connect guest registration to the web app | Conexión del registro de huéspedes con la aplicación web. | 28/11/2026 |
+| frontend-web | main | `405bcaa` | feat(concierge): add prompt shortcuts and chat feedback | Incorporación de accesos rápidos para consultas y mensajes de respuesta en el chat de Concierge. | 28/11/2026 |
+| frontend-web | main | `899b1bf` | feat(accommodations): enhance 3D and panoramic room exploration | Mejora de la exploración de habitaciones mediante vistas 3D y panorámicas. | 28/11/2026 |
+| frontend-web | main | `62dd461` | feat(admin): implement admin panel mockup with dashboard, staff, guests, accommodations and navy theme | Implementación del mockup del panel administrativo con dashboard, personal, huéspedes, alojamientos y tema azul marino. | 11/11/2026 |
+| frontend-web | main | `8537005` | Merge branch 'release/0.2.1' into main | Integración de la versión `release/0.2.1` del frontend web en la rama principal. | 11/11/2026 |
+| frontend-web | main | `a3799a9` | Merge pull request #1 from 1ASI0728-9077-SmartStay-Movildev/feature/menu | Integración de los cambios de `feature/menu` mediante el PR #1. | 11/11/2026 |
+| frontend-movil | main | `bf5bbfc` | Merge branch 'release/0.3.1' into main | Integración de la versión `release/0.3.1` de la aplicación móvil en la rama principal. | 29/11/2026 |
+| frontend-movil | main | `2ded05c` | feat: tests. | Incorporación de pruebas en la aplicación móvil. | 29/11/2026 |
+| frontend-movil | main | `e3ef0c9` | Merge pull request #5 from 1ASI0728-9077-SmartStay-Movildev/feature/mobile-offline-biometric | Integración de las funcionalidades móviles sin conexión y de autenticación biométrica mediante el PR #5. | 29/11/2026 |
+| frontend-movil | main | `b671564` | Merge branch 'develop' into feature/mobile-offline-biometric | Actualización de `feature/mobile-offline-biometric` con los cambios de `develop`. | 29/11/2026 |
+| frontend-movil | main | `cb0424f` | fix(mobile): harden Nearby bridge and local storage retries | Mejora del puente de comunicación Nearby y de los reintentos de almacenamiento local. | 15/11/2026 |
+| frontend-movil | main | `515b028` | feat(mobile): add offline room cards, Nearby sharing and biometric lock | Incorporación de tarjetas de habitaciones disponibles sin conexión, compartición mediante Nearby y bloqueo biométrico. | 15/11/2026 |
+| frontend-movil | main | `d9e01a4` | Merge pull request #4 from 1ASI0728-9077-SmartStay-Movildev/develop | Integración de los cambios de `develop` mediante el PR #4. | 15/11/2026 |
+| frontend-movil | main | `f7d68b1` | Merge pull request #3 from 1ASI0728-9077-SmartStay-Movildev/feature/add-ai-suggestion-and-profile-personalization | Integración de las sugerencias con IA y la personalización del perfil mediante el PR #3. | 15/11/2026 |
+| frontend-movil | main | `f3e4770` | feat> Add ai suggestion and profile personalization | Incorporación de sugerencias con inteligencia artificial y personalización del perfil del usuario. | 15/11/2026 |
+
+#### 7.2.1.4. Testing Suite Evidence for Sprint Review. 
+
+Durante el Sprint 2 se incorporaron pruebas automatizadas en el backend y la aplicación móvil. En el backend se añadió una suite de pruebas de extremo a extremo de cuatro niveles y una herramienta para ejecutarlas. En la aplicación móvil también se registró la incorporación de pruebas.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| backend | main | `c576c6d` | feat(testing): add four-tier e2e test suite and test runner harness | Incorporación de una suite de pruebas de extremo a extremo de cuatro niveles y una herramienta para ejecutarlas. | 24/11/2026 |
+| frontend-movil | main | `2ded05c` | feat: tests. | Incorporación de pruebas en la aplicación móvil. | 29/11/2026 |
+
+Los commits evidencian la incorporación de las pruebas. Los resultados de su ejecución se documentarán mediante capturas o reportes que indiquen los casos ejecutados, aprobados y fallidos.
