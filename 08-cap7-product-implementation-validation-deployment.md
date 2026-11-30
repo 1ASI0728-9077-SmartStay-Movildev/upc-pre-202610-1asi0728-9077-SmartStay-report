@@ -842,11 +842,40 @@ Se mejoró el registro de huéspedes, la interacción con Concierge y la explora
 
 #### 7.2.1.4. Testing Suite Evidence for Sprint Review. 
 
-Durante el Sprint 2 se incorporaron pruebas automatizadas en el backend y la aplicación móvil. En el backend se añadió una suite de pruebas de extremo a extremo de cuatro niveles y una herramienta para ejecutarlas. En la aplicación móvil también se registró la incorporación de pruebas.
+Durante el Sprint 2 se incorporaron pruebas automatizadas en el backend y la aplicación. En el backend se añadió una suite de pruebas de extremo a extremo de cuatro niveles y una herramienta para ejecutarlas.
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 |---|---|---|---|---|---|
 | backend | main | `c576c6d` | feat(testing): add four-tier e2e test suite and test runner harness | Incorporación de una suite de pruebas de extremo a extremo de cuatro niveles y una herramienta para ejecutarlas. | 24/11/2026 |
-| frontend-movil | main | `2ded05c` | feat: tests. | Incorporación de pruebas en la aplicación móvil. | 29/11/2026 |
+| frontend | main | `2ded05c` | feat: tests. | Incorporación de pruebas en la aplicación móvil. | 29/11/2026 |
 
-Los commits evidencian la incorporación de las pruebas. Los resultados de su ejecución se documentarán mediante capturas o reportes que indiquen los casos ejecutados, aprobados y fallidos.
+#### 7.2.1.5. Execution Evidence for Sprint Review.
+
+A continuación, se muestra un video con los avances realizados durante el Sprint 2.
+
+Video del sprint2:
+
+<img src="assets/images/cap7/video-execution-2.png" alt="cap7" style="height: 500px !important; width: 700px !important;">
+
+Enlace del video: [Video Sprint2](https://youtu.be/ucHP2qAKgec)
+
+Duración: 
+
+#### 7.2.2.6. Services Documentation Evidence for Sprint Review.
+
+Durante el Sprint 2 se completó la actualización de las dos arquitecturas emergentes de SmartStay, correspondientes a la Inteligencia Artificial y la visualización 3D. Se integraron mejoras en los servicios y las interfaces para la entrega final del proyecto.
+
+Descripción del logro:
+
+- Se actualizó Concierge con sugerencias mediante IA, accesos rápidos para consultas y mejoras en las respuestas del chat.
+- Se incorporó la orquestación de intenciones de compra en Concierge, conectando la asistencia con los servicios de reservas y pagos.
+- Se mejoró la exploración de habitaciones mediante vistas 3D y recorridos panorámicos.
+- Se corrigió la carga de recursos panorámicos desde las rutas almacenadas en el backend.
+- Se integraron los cambios en las versiones finales de las aplicaciones web y móvil.
+
+#### 7.2.1.7. Software Deployment Evidence for Sprint Review.
+
+
+
+
+#### 7.2.1.8. Team Collaboration Insights during Sprint 2.
