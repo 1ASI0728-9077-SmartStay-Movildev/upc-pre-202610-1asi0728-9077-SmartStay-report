@@ -842,11 +842,78 @@ Se mejoró el registro de huéspedes, la interacción con Concierge y la explora
 
 #### 7.2.1.4. Testing Suite Evidence for Sprint Review. 
 
-Durante el Sprint 2 se incorporaron pruebas automatizadas en el backend y la aplicación móvil. En el backend se añadió una suite de pruebas de extremo a extremo de cuatro niveles y una herramienta para ejecutarlas. En la aplicación móvil también se registró la incorporación de pruebas.
+Durante el Sprint 2 se incorporaron pruebas automatizadas en el backend y la aplicación. En el backend se añadió una suite de pruebas de extremo a extremo de cuatro niveles y una herramienta para ejecutarlas.
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 |---|---|---|---|---|---|
 | backend | main | `c576c6d` | feat(testing): add four-tier e2e test suite and test runner harness | Incorporación de una suite de pruebas de extremo a extremo de cuatro niveles y una herramienta para ejecutarlas. | 24/11/2026 |
-| frontend-movil | main | `2ded05c` | feat: tests. | Incorporación de pruebas en la aplicación móvil. | 29/11/2026 |
+| frontend | main | `2ded05c` | feat: tests. | Incorporación de pruebas en la aplicación móvil. | 29/11/2026 |
 
-Los commits evidencian la incorporación de las pruebas. Los resultados de su ejecución se documentarán mediante capturas o reportes que indiquen los casos ejecutados, aprobados y fallidos.
+#### 7.2.1.5. Execution Evidence for Sprint Review.
+
+A continuación, se muestra un video con los avances realizados durante el Sprint 2.
+
+Video del sprint2:
+
+<img src="assets/images/cap7/video-execution-2.png" alt="cap7" style="height: 500px !important; width: 700px !important;">
+
+Enlace del video: [Video Sprint2](https://youtu.be/ucHP2qAKgec)
+
+Duración: 
+
+#### 7.2.2.6. Services Documentation Evidence for Sprint Review.
+
+Durante el Sprint 2 se completó la actualización de las dos arquitecturas emergentes de SmartStay, correspondientes a la Inteligencia Artificial y la visualización 3D. Se integraron mejoras en los servicios y las interfaces para la entrega final del proyecto.
+
+Descripción del logro:
+
+- Se actualizó Concierge con sugerencias mediante IA, accesos rápidos para consultas y mejoras en las respuestas del chat.
+- Se incorporó la orquestación de intenciones de compra en Concierge, conectando la asistencia con los servicios de reservas y pagos.
+- Se mejoró la exploración de habitaciones mediante vistas 3D y recorridos panorámicos.
+- Se corrigió la carga de recursos panorámicos desde las rutas almacenadas en el backend.
+- Se integraron los cambios en las versiones finales de las aplicaciones web y móvil.
+
+#### 7.2.1.7. Software Deployment Evidence for Sprint Review.
+
+El backend de SmartStay se preparó para la demo con Docker Compose. Los siete microservicios .NET, ActiveMQ y el gateway Nginx se ejecutan en una computadora del equipo. MySQL está alojado en filess.io, por lo que los datos se conservan al detener los contenedores.
+
+- **Base de datos.** Se configuró una base MySQL compartida en filess.io y se aplicaron las migraciones. Los seis servicios que usan MySQL mantienen sus propias tablas e historial de migraciones. Concierge funciona sin base de datos. La conexión se configura con `MYSQL_CONNECTION_STRING` en un archivo `.env` local, excluido de Git.
+- **Ejecución del backend.** Docker Compose levanta los servicios y Nginx reúne las rutas de la API en `http://localhost:8080`. Se verificaron el estado del gateway y el flujo de inicio de sesión, consulta del catálogo, creación, consulta y cancelación de una reserva.
+- **Acceso para la demo.** Cloudflare Tunnel permite exponer el gateway mediante una URL HTTPS temporal. Esa dirección sirve como URL base para conectar el frontend. El acceso público depende de que la computadora, Docker y el túnel sigan activos.
+
+Los pasos para iniciar el backend, comprobar `/health` y abrir el túnel quedaron documentados en el [README del backend](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/blob/67323de/README.md).
+
+#### 7.2.1.8. Team Collaboration Insights during Sprint 2.
+
+Se crearon ramas específicas para cada actions (feature/[actions-entite-command/query]), permitiendo un trabajo paralelo organizado.
+
+Cada miembro del equipo asumió la responsabilidad de desarrollar una o más secciones del Landing page y app web. Se realizaron commits frecuentes, registrando avances de manera continua y detallada. Las funcionalidades desarrolladas se integraron mediante Pull Requests hacia la rama develop con ayuda de la herramienta GitFlowHelper. Se mantuvo una comunicación constante mediante la plataforma Discord para coordinar avances y resolver dudas en tiempo real. Se aplicaron buenas prácticas de programación, control de versiones y colaboración en equipo.
+
+***Backend***
+
+**Analíticos de colaboración**
+
+Permite visualizar y analizar la participación del equipo en tareas colaborativas, identificando el nivel de actividad y compromiso de cada miembro para optimizar la coordinación y la productividad.
+
+<img src="assets/images/cap7/Analytics_Colaborations_Backend_2.png" alt="cap5" style="height: 500px !important; width: 700px !important;">
+
+**Analíticos de commits de GitHub**
+
+Muestra el historial y frecuencia de commits realizados en GitHub, ayudando a evaluar el ritmo de desarrollo, la contribución individual y detectar posibles cuellos de botella en el flujo de trabajo.
+
+<img src="assets/images/cap7/Analytics_Commitss_Backend_2.png" alt="cap5" style="height: 500px !important; width: 700px !important;">
+
+***Frontend web**
+
+**Analíticos de colaboración**
+
+Permite visualizar y analizar la participación del equipo en tareas colaborativas, identificando el nivel de actividad y compromiso de cada miembro para optimizar la coordinación y la productividad.
+
+<img src="assets/images/cap7/Analytics_Colaborations_Front_Web_2.png" alt="cap5" style="height: 500px !important; width: 700px !important;">
+
+**Analíticos de commits de GitHub**
+
+Muestra el historial y frecuencia de commits realizados en GitHub, ayudando a evaluar el ritmo de desarrollo, la contribución individual y detectar posibles cuellos de botella en el flujo de trabajo.
+
+<img src="assets/images/cap7/Analytics_Commitss_Front_Web_2.png" alt="cap5" style="height: 500px !important; width: 700px !important;">
+
