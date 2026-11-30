@@ -88,6 +88,7 @@ Proyecto
 | 3.1 | 25/11/2026 | Arévalo Meza, John Telesforo  | Actualzacion del Product Implementation, Validation & Deployment.|
 | 3.2 | 25/11/2026 | Howard Robles, Guillermo Arturo | Añadido del development evidence for sprint review.|
 |3.3 | 28/11/2026 | Howard Robles, Guillermo Arturo | Añadido del execution evidence for sprint review.|
+| 3.4 |  29/11/2026 | Howard Robles, Guillermo Arturo | Añadido del tb2 outcome.|
 
 ---
 
@@ -268,7 +269,7 @@ En el informe se documentó el trabajo realizado durante la elaboración del cap
 
 ## Student Outcome 3
 
-**Criterio:** Capacidad de comunicarse efectivamente con un rango de audiencias. En el siguiente cuadro se describe las acciones realizadas y enunciados de conclusiones por parte del grupo, que permiten sustentar el haber alcanzado el logro del ABET – EAC - Student Outcome 3.
+**Criterio:** Capacidad de comunicarse efectivamente con un rango de audiencias. En el siguiente cuadro se describen las acciones realizadas y las conclusiones del grupo que sustentan el logro del ABET – EAC – Student Outcome 3.
 
 <table border="1" style="width: 100%; border-collapse: collapse;">
 <thead>
@@ -287,24 +288,29 @@ En el informe se documentó el trabajo realizado durante la elaboración del cap
             <strong>Arévalo Meza, John Telesforo</strong><br>
             <strong>AV1:</strong> Presentó al equipo y al docente el planteamiento inicial de los bounded contexts Operational Tasks, Bookings &amp; Payment e IoT Stay &amp; Experience.<br>
             <strong>TP1:</strong> Sustentó la versión completa de dichos bounded contexts, explicando sus responsabilidades y su integración con el resto del sistema.<br>
-            <strong>AV2:</strong> Presentó la versión inicial de la aplicación móvil y explicó cómo las vistas 3D ayudan al huésped a conocer la habitación.<br><br>
+            <strong>AV2:</strong> Presentó la versión inicial de la aplicación móvil y explicó cómo las vistas 3D ayudan al huésped a conocer la habitación.<br>
+            <strong>TB2:</strong> Presentó la versión final de la aplicación móvil, explicando las sugerencias con inteligencia artificial y la personalización del perfil mediante ejemplos del recorrido del huésped.<br><br>
             <strong>Howard Robles, Guillermo Arturo</strong><br>
             <strong>AV1:</strong> Presentó al equipo y al docente el planteamiento inicial de los bounded contexts IAM, Profiles, Bookings y Payments.<br>
             <strong>TP1:</strong> Sustentó la versión completa de los bounded contexts, explicando sus responsabilidades y sus relaciones con los demás contextos.<br>
-            <strong>AV2:</strong> Explicó cómo el frontend web se conecta con la API y cómo se preparó el backend para la demo con Docker Compose, MySQL en filess.io y Cloudflare Tunnel.<br><br>
+            <strong>AV2:</strong> Explicó cómo el frontend web se conecta con la API y cómo se preparó el backend para la demo con Docker Compose, MySQL en filess.io y Cloudflare Tunnel.<br>
+            <strong>TB2:</strong> Sustentó la integración final de las aplicaciones con los microservicios y explicó el flujo de reservas y pagos de demostración. Describió el entorno de ejecución y las condiciones del acceso temporal mediante Cloudflare Tunnel, utilizando términos técnicos con el equipo y ejemplos funcionales durante la presentación.<br><br>
             <strong>Santur Tello, Andrea Elizabeth</strong><br>
             <strong>AV1:</strong> Presentó la propuesta inicial de wireframes de la Landing Page y los primeros mockups.<br>
             <strong>TP1:</strong> Sustentó la versión completa de los wireframes y mockups de la Landing Page, justificando las decisiones de diseño de interfaz.<br>
-            <strong>AV2:</strong> Explicó cómo la landing page presenta los beneficios de SmartStay a administradores de hoteles y huéspedes, y cómo orienta al visitante hacia la solicitud de una demo.<br><br>
+            <strong>AV2:</strong> Explicó cómo la landing page presenta los beneficios de SmartStay a administradores de hoteles y huéspedes, y cómo orienta al visitante hacia la solicitud de una demo.<br>
+            <strong>TB2:</strong> Explicó las mejoras finales en el registro de huéspedes, el chat de Concierge y la exploración de habitaciones mediante vistas 3D y panorámicas. Relacionó cada mejora con las necesidades del usuario y mostró cómo acceder a estas funcionalidades desde la interfaz.<br><br>
             <strong>Verona Flores, Ítalo Sebastián</strong><br>
             <strong>AV1:</strong> Sustentación y explicación técnica de las decisiones de diseño arquitectónico estratégico basadas en Attribute-Driven Design (ADD) y EventStorming ante el equipo de desarrollo, pares académicos y el docente del curso. Presentó además la propuesta inicial de wireframes de las aplicaciones.<br>
             <strong>TP1:</strong> Sustentó la versión completa de los wireframes y mockups de las aplicaciones, explicando su alineación con los bounded contexts y las historias de usuario.<br>
             <strong>AV2:</strong> Explicó cómo se reflejan las decisiones de arquitectura y las historias de usuario en los flujos de navegación de las aplicaciones.<br>
+            <strong>TB2:</strong> Sustentó la relación entre la arquitectura propuesta y la solución final, explicando la comunicación entre microservicios y la incorporación de inteligencia artificial y visualización 3D. Expuso el alcance de la demo y las limitaciones identificadas al cierre del proyecto.<br>
         </td>
         <td style="padding: 15px; text-align: left; vertical-align: top;">
             <strong>AV1:</strong> Se definió la visión del producto y objetivos mediante la participación del Product Owner y el equipo. Se elaboraron historias de usuario, análisis de competidores y needfinding. Se aplicó event storming y se diseñaron interfaces UX. Demostró la capacidad de transmitir conceptos complejos de arquitectura de software y diseño orientado a dominios (DDD) de manera clara y objetiva.<br><br>
             <strong>TP1:</strong> El equipo consolidó un modelo de liderazgo compartido con autogestión de Bounded Contexts, asegurando la alineación con los objetivos del Sprint y la integración fluida entre componentes.<br><br>
-            <strong>AV2:</strong> El equipo comunicó los avances mediante ejemplos de uso de SmartStay. La explicación del flujo de inicio de sesión, catálogo y reservas permitió relacionar las decisiones técnicas con lo que el usuario puede hacer en la plataforma.<br>
+            <strong>AV2:</strong> El equipo comunicó los avances mediante ejemplos de uso de SmartStay. La explicación del flujo de inicio de sesión, catálogo y reservas permitió relacionar las decisiones técnicas con lo que el usuario puede hacer en la plataforma.<br><br>
+            <strong>TB2:</strong> El equipo comunicó el funcionamiento final de SmartStay mediante explicaciones técnicas y demostraciones orientadas al usuario. La presentación relacionó los problemas de gestión hotelera con las funcionalidades implementadas y permitió explicar el aporte de la inteligencia artificial y la visualización 3D. Se precisaron el alcance y las limitaciones de la demo, sustentando la capacidad de comunicar resultados con claridad y objetividad ante el equipo, el docente y los compañeros del curso.<br>
         </td>
     </tr>
     <tr>
@@ -315,24 +321,29 @@ En el informe se documentó el trabajo realizado durante la elaboración del cap
             <strong>Arévalo Meza, John Telesforo</strong><br>
             <strong>AV1:</strong> Documentó la definición inicial de los bounded contexts Operational Tasks, Bookings &amp; Payment e IoT Stay &amp; Experience.<br>
             <strong>TP1:</strong> Completó y refinó la documentación de dichos bounded contexts, dejándola estructurada y consistente con la solución desarrollada.<br>
-            <strong>AV2:</strong> Registró en GitHub la estructura inicial de la aplicación móvil, la incorporación de las vistas 3D y los cambios integrados mediante pull requests.<br><br>
+            <strong>AV2:</strong> Registró en GitHub la estructura inicial de la aplicación móvil, la incorporación de las vistas 3D y los cambios integrados mediante pull requests.<br>
+            <strong>TB2:</strong> Registró los cambios finales de la aplicación móvil mediante commits y pull requests, describiendo la incorporación de sugerencias con IA y la personalización del perfil. Contribuyó a documentar el recorrido del usuario y las funcionalidades incluidas en la entrega final.<br><br>
             <strong>Howard Robles, Guillermo Arturo</strong><br>
             <strong>AV1:</strong> Documentó la definición inicial de los bounded contexts IAM, Profiles, Bookings y Payments.<br>
             <strong>TP1:</strong> Completó y refinó la documentación de dichos bounded contexts, dejándola estructurada y consistente con la solución desarrollada.<br>
-            <strong>AV2:</strong> Documentó en el README cómo iniciar el backend con Docker Compose, verificar el estado del gateway y habilitar el acceso temporal con Cloudflare Tunnel. También dejó registradas las integraciones del frontend web con la API.<br><br>
+            <strong>AV2:</strong> Documentó en el README cómo iniciar el backend con Docker Compose, verificar el estado del gateway y habilitar el acceso temporal con Cloudflare Tunnel. También dejó registradas las integraciones del frontend web con la API.<br>
+            <strong>TB2:</strong> Consolidó las evidencias del Sprint 2, organizando los commits de desarrollo y pruebas en sus apartados correspondientes. Actualizó la documentación de la entrega final y las instrucciones para ejecutar el backend y reproducir la demo, manteniendo las credenciales fuera de la documentación publicada.<br><br>
             <strong>Santur Tello, Andrea Elizabeth</strong><br>
             <strong>AV1:</strong> Elaboró los primeros wireframes de la Landing Page y los mockups iniciales.<br>
             <strong>TP1:</strong> Completó los wireframes y mockups de la Landing Page, y documentó su estructura y criterios de diseño.<br>
-            <strong>AV2:</strong> Describió la estructura de la landing page, el contenido dirigido a cada tipo de visitante y la función de las llamadas a la acción.<br><br>
+            <strong>AV2:</strong> Describió la estructura de la landing page, el contenido dirigido a cada tipo de visitante y la función de las llamadas a la acción.<br>
+            <strong>TB2:</strong> Describió las mejoras de la interfaz web y su relación con el registro de huéspedes, Concierge y los recorridos 3D y panorámicos. Registró estos cambios mediante mensajes de commit que permiten identificar las funcionalidades modificadas.<br><br>
             <strong>Verona Flores, Ítalo Sebastián</strong><br>
             <strong>AV1:</strong> Redacción, estructuración y refinamiento técnico de los capítulos correspondientes al diseño a nivel estratégico de software, incluyendo el Attribute-Driven Design Inputs, la definición del Architectural Drivers Backlog y las decisiones de diseño arquitectónico (Architectural Design Decisions). Elaboró además los primeros wireframes de las aplicaciones.<br>
             <strong>TP1:</strong> Completó los wireframes y mockups de las aplicaciones, y documentó su estructura y criterios de diseño.<br>
             <strong>AV2:</strong> Describió los flujos de navegación de las aplicaciones y su relación con las historias de usuario y las decisiones de arquitectura.<br>
+            <strong>TB2:</strong> Refinó la descripción de la arquitectura final y su relación con los bounded contexts y las historias de usuario. Contribuyó a explicar la incorporación de IA y visualización 3D, manteniendo consistencia entre los diagramas, la terminología y el alcance documentado.<br>
         </td>
         <td style="padding: 15px; text-align: left; vertical-align: top;">
             <strong>AV1:</strong> Se estableció un flujo de trabajo basado en Gitflow y conventional commits. Se definieron metas semanales y se promovió la participación equitativa. El equipo cumplió con los objetivos del hito, evidenciando competencia para redactar documentación de ingeniería clara, estructurada y rigurosa.<br><br>
             <strong>TP1:</strong> Se fomentó un entorno inclusivo mediante la rotación de responsabilidades. Se definieron metas con un Sprint Backlog detallado, entregando un producto funcional desplegado en múltiples plataformas.<br><br>
-            <strong>AV2:</strong> El equipo dejó evidencia escrita del desarrollo en el Sprint Backlog, el historial de commits y el README del backend. Estos registros permiten identificar qué se implementó y cómo reproducir la demo.<br>
+            <strong>AV2:</strong> El equipo dejó evidencia escrita del desarrollo en el Sprint Backlog, el historial de commits y el README del backend. Estos registros permiten identificar qué se implementó y cómo reproducir la demo.<br><br>
+            <strong>TB2:</strong> El equipo consolidó una documentación final que relaciona las historias de usuario, las decisiones de arquitectura y las evidencias de implementación. El registro de commits permite identificar los cambios realizados, mientras que las instrucciones de ejecución facilitan reproducir la demo. Se distinguió la incorporación de pruebas de sus resultados de ejecución, contribuyendo a una comunicación escrita precisa, verificable y comprensible para lectores técnicos y académicos.<br>
         </td>
     </tr>
 </tbody>
