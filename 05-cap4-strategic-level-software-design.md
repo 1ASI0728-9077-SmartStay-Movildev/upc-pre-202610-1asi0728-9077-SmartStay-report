@@ -887,7 +887,11 @@ flowchart TD
     C --> A
 ```
 
-El servicio Concierge aporta recomendaciones de alojamiento e incluye una integración configurable con DeepSeek y un respaldo. Accommodations proporciona datos para explorar habitaciones en 3D y 360° desde el navegador. El endpoint llamado `/vr` entrega la descripción de una escena 3D y, por sí solo, no acredita una experiencia con WebXR o visor de realidad virtual.
+El servicio Concierge aporta recomendaciones de alojamiento e incluye una integración configurable con DeepSeek y un respaldo.
+
+**Visualización inmersiva de habitaciones.** Accommodations es la fuente de verdad para la distribución y la configuración del recorrido. El frontend Vue y Three.js consume contratos REST para renderizar el modelo, la primera persona y los panoramas. Si un layout válido carece de panorámicas disponibles, el sistema genera puntos de vista desde el modelo y los identifica como ilustrativos. Esta separación permite evolucionar la presentación conservando las reglas de integridad y los permisos en el servidor.
+
+El frontend incorpora el inicio de sesión inmersiva WebXR en dispositivos compatibles. `/vr` entrega datos de escena. El navegador gestiona la sesión y conserva la exploración en pantalla para los dispositivos sin WebXR. La prueba con casco físico está pendiente. El diseño táctico y la validación se detallan en los [capítulos V](06-cap5-tactical-level-software-design.md#537-exploración-virtual-de-habitaciones-en-accommodations) y [VII](08-cap7-product-implementation-validation-deployment.md#ampliación-de-la-exploración-inmersiva-integrada-en-main).
 
 **Observación sobre Web3:** se menciona en el enunciado general del curso, pero los paquetes revisados no aportan evidencia de una DApp, red blockchain o contrato inteligente. Su alcance en SmartStay queda pendiente de confirmar con el docente.
 

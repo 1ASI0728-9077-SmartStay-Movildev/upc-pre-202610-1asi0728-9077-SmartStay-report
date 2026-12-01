@@ -1593,6 +1593,25 @@ flowchart TD
 
 La interfaz filtra las opciones según rol y hotel cuando corresponde. El backend determina el alcance y autoriza las operaciones. Ante un error de red o de negocio, el usuario puede consultar el estado antes de volver a actuar.
 
+#### 6.4.3.6. Administrador web · Configurar la exploración virtual
+
+El administrador abre Alojamientos, elige una habitación del inventario y entra en **Diseñador de habitación**. Puede ajustar dimensiones, puerta, ventanas y camas, elegir el punto inicial y configurar escenas y hotspots. Los recursos panorámicos y GLB se asocian desde rutas disponibles bajo `/tours`.
+
+```mermaid
+flowchart TD
+    A["Elegir una habitación del inventario"] --> B["Editar distribución, escenas y hotspots"]
+    B --> C["Validar y previsualizar"]
+    C --> D{"¿Configuración válida?"}
+    D -- No --> E["Corregir los errores indicados"] --> B
+    D -- Sí --> F["Revisar la vista 3D o 360°"]
+    F --> G["Guardar configuración"]
+    G --> H{"¿La revisión sigue vigente?"}
+    H -- No --> I["Recargar la configuración actual"] --> B
+    H -- Sí --> J["Abrir la vista del huésped"]
+```
+
+En la vista del huésped, el modelo ofrece vista general y primera persona. El modo 360° presenta escenas panorámicas y navegación por hotspots. Los recorridos generados a partir del layout llevan una etiqueta de representación ilustrativa.
+
 ## 6.5. Applications Prototyping
 
 El prototipo de Figma enlaza las pantallas de alta fidelidad para ensayar las tareas de administración, operación y estadía. En administración, la navegación lateral mantiene el acceso al catálogo y a las reservas. En las aplicaciones móviles, la navegación inferior agrupa las tareas frecuentes y conserva el contexto al abrir formularios o avisos. Los diálogos de confirmación y mensajes de error permiten revisar una acción y recuperarse de una entrada inválida.

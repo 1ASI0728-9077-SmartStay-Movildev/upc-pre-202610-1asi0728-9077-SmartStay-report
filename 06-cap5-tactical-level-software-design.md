@@ -1847,6 +1847,32 @@ Ref: outbox_events.aggregate_id > hotels.id
 - `staff_assignments.staff_profile_id` es una **referencia lógica** a `profiles.id` (contexto Profiles): no hay FK entre bases de datos de contextos distintos.
 - En EF Core, los enums se guardan como texto con `HasConversion<string>()` para que coincidan con los valores de arriba.
 
+### 5.3.7. Exploración virtual de habitaciones en Accommodations
+
+Esta sección describe la implementación del microservicio Accommodations en ASP.NET Core, EF Core y MySQL. La configuración forma parte del agregado `Room`.
+
+| Capa | Responsabilidad implementada |
+|---|---|
+| Dominio | `Room` conserva el layout, la configuración del recorrido y su revisión. |
+| Aplicación | `RoomLayoutValidator` y `RoomExplorationValidator` verifican dimensiones, aberturas, posiciones, recursos y conectividad del recorrido. `RoomCommandService` guarda layout y configuración juntos. |
+| Infraestructura | EF Core persiste `layout` y `exploration` como JSON en `rooms`. La columna `exploration_revision` controla la concurrencia. `tour_path` conserva las referencias panorámicas previas. |
+| Interfaz REST | `RoomsController` aplica el rol y el alcance por hotel. Los ensambladores producen la escena 3D y el manifiesto 360° para Vue y Three.js. |
+
+```mermaid
+flowchart LR
+    Vue["Vue · diseñador y visores"] --> Gateway["API Gateway"]
+    Gateway --> API["Accommodations · RoomsController"]
+    API --> IAM["IAM · identidad y alcance"]
+    API --> App["Validación, ensambladores y comando"]
+    App --> Aggregate["Agregado Room"]
+    Aggregate --> Data["EF Core · MySQL"]
+    API --> Media["Recursos estáticos /tours"]
+```
+
+Las camas del layout se convierten de coordenadas medidas desde una esquina a un origen centrado. Para descartar posiciones que atraviesen una cama rotada, la validación lleva el punto a los ejes locales de la cama y lo compara con sus semidimensiones y su margen. El recorrido es un grafo dirigido. El servidor comprueba que cada escena pueda alcanzarse desde la inicial y tenga un camino de retorno. La revisión permite rechazar un guardado obsoleto con HTTP 409.
+
+Los contratos, la secuencia de guardado y exploración y los ejemplos JSON se documentan en la [referencia técnica de Accommodations](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/blob/cc56c3a5e521457bc4364a51a02abb8a62865e49/docs/room-exploration.md).
+
 ## 5.4. Bounded Context: Bookings & Payments
 
 El bounded context **Bookings & Payments** controla el flujo comercial de SmartStay: la contratación del servicio desde la Landing Page, las reservas de habitaciones, el check-in/check-out digital, el procesamiento de pagos con pasarelas externas, el guardado seguro de tarjetas y el cálculo de ganancias y pérdidas. Está implementado con **C# / ASP.NET Core (.NET 8)**, **Entity Framework Core** sobre **PostgreSQL**, **MediatR** para commands, queries y eventos, **Polly** para resiliencia (Circuit Breaker y reintentos) y arquitectura DDD por capas.

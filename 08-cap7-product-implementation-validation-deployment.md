@@ -883,6 +883,23 @@ El backend de SmartStay se preparó para la demo con Docker Compose. Los siete m
 
 Los pasos para iniciar el backend, comprobar `/health` y abrir el túnel quedaron documentados en el [README del backend](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/blob/67323de/README.md).
 
+##### Ampliación de la exploración inmersiva integrada en main
+
+La rama `feature/andrea-immersive-vr` se integró primero en backend y luego en frontend web el 30/11/2026.
+
+| Repositorio | Cambio | Evidencia |
+|---|---|---|
+| Backend | Generación de puntos panorámicos desde el layout, persistencia de configuraciones y validación del grafo de escenas. | [c4815cc](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/c4815cc), [1dead97](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/1dead97), [merge cc56c3a](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/commit/cc56c3a) |
+| Frontend web | Primera persona, WebXR, panoramas y diseñador administrativo integrado al inventario. | [a64a16b](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-web/commit/a64a16b), [847fbf7](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-web/commit/847fbf7), [merge 5e88424](https://github.com/1ASI0728-9077-SmartStay-Movildev/frontend-web/commit/5e88424) |
+
+**Servicios.** Swagger documenta `GET` y `PUT /api/v1/rooms/{roomId}/exploration` para consultar y guardar la configuración. `POST /api/v1/rooms/{roomId}/exploration/preview` valida y devuelve la escena y el recorrido del borrador. Los visores siguen consumiendo `GET /api/v1/rooms/{roomId}/vr` y `GET /api/v1/rooms/{roomId}/tour`. Los endpoints administrativos requieren rol autorizado y alcance sobre el hotel.
+
+**Validación.** Pasaron 126 pruebas de backend, incluida una integración HTTP con MySQL local, y 14 pruebas de frontend. Se comprobó la validación sin persistencia, la restricción de acceso a otro hotel, el rechazo de una revisión obsoleta, el guardado y la lectura pública. En Chromium se probó el flujo administrativo completo y la carga de un GLB de prueba. En el catálogo local se verificaron los recorridos ilustrativos de las habitaciones 101 y 201 y las imágenes existentes de la 102. La prueba de WebXR con casco físico sigue pendiente.
+
+![Diseñador administrativo con un borrador validado y la vista previa panorámica en el entorno local](assets/images/cap7/web-designer-exploration-local.png)
+
+**Estado de publicación.** El [workflow Docker del backend](https://github.com/1ASI0728-9077-SmartStay-Movildev/backend/actions/runs/46543753770) completó sus siete jobs y publicó imágenes en GitHub Container Registry. La migración `20261201000000_AddRoomExploration` se ejecutó en MySQL local de pruebas. La nueva versión de Accommodations requiere esa migración antes de iniciar en otro entorno. GitHub no registró un workflow del frontend para el merge y, en la verificación posterior, la URL pública de Azure Static Web Apps todavía servía la versión anterior.
+
 #### 7.2.1.8. Team Collaboration Insights during Sprint 2.
 
 Se crearon ramas específicas para cada actions (feature/[actions-entite-command/query]), permitiendo un trabajo paralelo organizado.
