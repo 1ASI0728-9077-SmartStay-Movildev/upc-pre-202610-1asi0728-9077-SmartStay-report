@@ -5438,3 +5438,20 @@ Ref: outbox_events.aggregate_id > reports.id
 - Todos los `*_id` de otros contextos (`hotel_id`, `requested_by`, `booking_id`, `payment_id`, `task_id`, `incident_id`, `review_id`) son **referencias lógicas**: no hay FK entre bases de datos de contextos distintos.
 - En EF Core, los enums se guardan como texto con `HasConversion<string>()` para que coincidan con los valores de arriba.
 
+
+
+## 5.8. Diagrama general de la arquitectura (C4)
+
+Vista integrada de SmartStay con el modelo C4: contexto del sistema, contenedores y componentes de la plataforma.
+
+### 5.8.1. Diagrama de Contexto
+
+![Diagrama de Contexto - SmartStay](assets/images/cap6/01_contexto.png)
+
+### 5.8.2. Diagrama de Contenedores
+
+![Diagrama de Contenedores - SmartStay](assets/images/cap6/02_contenedores.png)
+
+### 5.8.3. Diagrama de Componentes
+
+![Diagrama de Componentes - SmartStay](assets/images/cap6/03_componentes.png)
